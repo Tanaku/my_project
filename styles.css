@@ -1,0 +1,16 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+}
+
+/* Set the Background Image to the png fieldset */
+body {
+    /* Background image (use images/project1.png from the images folder) */
+    background-image: url('images/project1.png');
+    background-color: #f3f4f6; /* fallback color while image loads or if missing */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
