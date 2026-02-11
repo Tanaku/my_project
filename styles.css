@@ -4,13 +4,163 @@ html, body {
     height: 100%;
 }
 
+/* Horizontal nav with each item as a transparent card and even spacing */
+nav,
+.nav,
+.navbar {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0.5rem 1rem;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 3; /* sits above page overlay */
+}
+
+nav ul,
+.nav ul,
+.navbar ul {
+    display: flex;
+    justify-content: space-evenly; /* even space between items */
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    flex-wrap: wrap; /* wrap on narrow screens */
+    width: 100%;
+}
+
+nav li,
+.nav li,
+.navbar li,
+.nav-item {
+    list-style: none;
+}
+
+/* Each nav option displayed as a transparent rounded card */
+nav a,
+.nav a,
+.navbar a,
+.nav-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 1rem;
+    color: inherit;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    box-shadow: 0 8px 22px rgba(2, 6, 23, 0.45);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    transition: transform 120ms ease, background 120ms ease, box-shadow 120ms ease;
+    min-width: 80px;
+    text-align: center;
+}
+
+/* Hover / focus affordance */
+nav a:hover,
+.nav a:hover,
+.navbar a:hover,
+.nav-link:hover,
+nav a:focus,
+.nav a:focus,
+.navbar a:focus,
+.nav-link:focus {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 12px 30px rgba(2,6,23,0.5);
+}
+
+/* Tighter layout on very small screens */
+@media (max-width: 520px) {
+    nav ul,
+    .nav ul,
+    .navbar ul {
+        justify-content: center;
+        gap: 0.5rem;
+    }
+    nav a,
+    .nav a,
+    .navbar a,
+    .nav-link {
+        padding: 0.45rem 0.85rem;
+        border-radius: 10px;
+        min-width: 64px;
+        font-size: 0.95rem;
+    }
+}
+
 /* Set the Background Image to the png fieldset */
 body {
-    /* Background image (use images/project1.png from the images folder) */
-    background-image: url('images/project1.png');
-    background-color: #f3f4f6; /* fallback color while image loads or if missing */
+    /* Background image (use the committed PNG at project root) */
+    background-image: url('Background_Image.png');
+    background-color: #0b1220; /* dark fallback color while image loads or if missing */
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+    background-attachment: fixed; /* parallax-like effect on larger screens */
+    color: #ffffff; /* default text color to sit above the background */
 }
 
+/* Dark overlay so text and UI remain readable over the image */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Ensure page content stacks above the overlay */
+body > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Disable fixed attachment on small screens for better performance */
+@media (max-width: 520px) {
+    body {
+        background-attachment: scroll;
+    }
+    body::before {
+        background: rgba(0,0,0,0.35);
+    }
+}
+
+/* Transparent rounded "card" for contact form */
+.contact-form,
+#contact,
+form.contact,
+form#contact,
+.contact-me {
+    background: rgba(255, 255, 255, 0.04); /* subtle translucent card */
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+    padding: 1.5rem;
+    margin: 2rem auto;
+    max-width: 720px;
+    width: calc(100% - 2rem);
+    box-shadow: 0 8px 30px rgba(2, 6, 23, 0.6);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    position: relative;
+    z-index: 2; /* ensure it sits above the page overlay */
+}
+
+/* Tighter spacing on small screens */
+@media (max-width: 520px) {
+    .contact-form,
+    #contact,
+    form.contact,
+    form#contact,
+    .contact-me {
+        padding: 1rem;
+        border-radius: 10px;
+        width: calc(100% - 1rem);
+        margin: 1rem auto;
+    }
+}
