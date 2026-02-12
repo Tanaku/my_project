@@ -5,23 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="styles.css">
-    <style>
-        /* Contact form styles */
-        .contact-section { max-width: 800px; margin: 2rem auto; padding: 1rem; }
-        .contact-form { display: grid; gap: 0.75rem; grid-template-columns: 1fr; }
-        .contact-form label { font-weight: 600; }
-        .contact-form input, .contact-form textarea { padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px; width: 100%; box-sizing: border-box; }
-        .contact-form textarea { min-height: 120px; resize: vertical; }
-        .contact-form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-        @media (max-width: 520px) { .contact-form .row { grid-template-columns: 1fr; } }
-        .contact-form button { padding: 0.6rem 1rem; background: #0069ff; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
-        .contact-form button:focus, .contact-form input:focus, .contact-form textarea:focus { outline: 3px solid rgba(0,105,255,0.2); }
-    </style>
+    
 </head>
 <body>
 
     <header>
         <h1>Portfolio Site of Leiquan S. Johnson</h1>
+        <button class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="hamburger" aria-hidden="true"></span>
+        </button>
         <nav role="navigation" aria-label="Main navigation">
             <ul role="list">
                 <li role="listitem"><a href="#" aria-current="page">Home</a></li>
@@ -32,7 +24,8 @@
             </ul>
         </nav>
     </header>
-
+    
+    <main>
     <section name="about-me">
         <h2>About Me</h2>
         <p>This section contains information about me.</p>
@@ -76,11 +69,41 @@
         </div>
     </section>
 
-    <main>
-        <article>
-            <h2>Article Title</h2>
-            <p>This is the main article content.</p>
-        </article>
+        <section id="skills" aria-label="Skills">
+            <h2>Skills</h2>
+            <div class="skills-container">
+                <div class="skill-category">
+                    <h3>Frontend</h3>
+                    <ul>
+                        <li>HTML</li>
+                        <li>CSS</li>
+                        <li>JavaScript</li>
+                        <li>React</li>
+                        <li>Responsive Design</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3>Backend</h3>
+                    <ul>
+                        <li>Node.js</li>
+                        <li>Express</li>
+                        <li>Python</li>
+                        <li>SQL</li>
+                        <li>REST APIs</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3>Tools & Other</h3>
+                    <ul>
+                        <li>Git</li>
+                        <li>VS Code</li>
+                        <li>Accessibility (a11y)</li>
+                        <li>Web Performance</li>
+                        <li>Testing</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
     </main>
 
     <section id="contact" aria-label="Contact" class="contact-section">
@@ -108,5 +131,16 @@
     <footer>
         <p>&copy; 2026 Your Company</p>
     </footer>
+    <script>
+        (function () {
+            var btn = document.querySelector('.nav-toggle');
+            var header = document.querySelector('header');
+            if (!btn || !header) return;
+            btn.addEventListener('click', function () {
+                var open = header.classList.toggle('nav-open');
+                btn.setAttribute('aria-expanded', String(open));
+            });
+        })();
+    </script>
 </body>
 </html>

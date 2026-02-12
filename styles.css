@@ -95,6 +95,15 @@ nav a:focus,
 
 /* Set the Background Image to the png fieldset */
 body {
+    /* Basic typography */
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+
     /* Background image (use the committed PNG at project root) */
     background-image: url('Background_Image.png');
     background-color: #0b1220; /* dark fallback color while image loads or if missing */
@@ -162,5 +171,307 @@ form#contact,
         border-radius: 10px;
         width: calc(100% - 1rem);
         margin: 1rem auto;
+    }
+}
+
+/* Contact form layout and controls (moved from inline styles in index.html) */
+.contact-section {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 1rem;
+}
+
+.contact-form {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: 1fr;
+}
+
+.contact-form label {
+    font-weight: 600;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.contact-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.contact-form .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+
+@media (max-width: 520px) {
+    .contact-form .row {
+        grid-template-columns: 1fr;
+    }
+}
+
+.contact-form button {
+    padding: 0.6rem 1rem;
+    background: #0069ff;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.contact-form button:focus,
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: 3px solid rgba(0,105,255,0.2);
+}
+
+/* About Me section */
+section[name="about-me"] {
+    max-width: 900px;
+    margin: 2.25rem auto;
+    padding: 1.25rem;
+    color: rgba(255,255,255,0.95);
+}
+
+section[name="about-me"] h2 {
+    font-size: 1.6rem;
+    margin: 0 0 0.5rem 0;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+section[name="about-me"] p {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin: 0;
+    color: rgba(255,255,255,0.92);
+    text-align: left;
+}
+
+@media (max-width: 720px) {
+    section[name="about-me"] {
+        padding: 0.9rem;
+        text-align: center;
+    }
+    section[name="about-me"] p { text-align: center; }
+}
+
+/* Projects grid: card-like layout */
+.projects-grid {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 0.75rem;
+    align-items: stretch;
+}
+
+.project {
+    flex: 1 1 calc(33.333% - 1rem);
+    min-width: 240px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: 0 10px 30px rgba(2,6,23,0.45);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.project:hover { transform: translateY(-6px); box-shadow: 0 18px 46px rgba(2,6,23,0.5); }
+
+.project figure { margin: 0; }
+.project img { width: 100%; height: auto; border-radius: 8px; display: block; }
+.project h4 { margin: 0; font-size: 1.05rem; }
+.project p { margin: 0; color: rgba(255,255,255,0.9); }
+
+@media (max-width: 1000px) {
+    .project { flex: 1 1 calc(50% - 1rem); }
+}
+@media (max-width: 600px) {
+    .project { flex: 1 1 100%; }
+}
+
+/* Skills list with pseudo-class icons */
+#skills { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
+.skills-container { display: flex; gap: 1rem; flex-wrap: wrap; }
+.skill-category {
+    flex: 1 1 300px;
+    min-width: 220px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.04);
+    border-radius: 10px;
+    padding: 1rem;
+}
+.skill-category h3 { margin: 0 0 0.5rem 0; font-size: 1rem; }
+.skill-category ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.45rem; }
+.skill-category li { position: relative; padding-left: 34px; line-height: 1.5; }
+
+/* Circular icon using pseudo-element; colors alternate via nth-child */
+.skill-category li::before {
+    content: "";
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    box-shadow: 0 4px 10px rgba(2,6,23,0.35);
+}
+.skill-category li:nth-child(4n+1)::before { background: linear-gradient(135deg,#0069ff,#00b4ff); }
+.skill-category li:nth-child(4n+2)::before { background: linear-gradient(135deg,#6a5cff,#b16aff); }
+.skill-category li:nth-child(4n+3)::before { background: linear-gradient(135deg,#00c2a8,#00ffb3); }
+.skill-category li:nth-child(4n+4)::before { background: linear-gradient(135deg,#ff9b52,#ff6b6b); }
+
+@media (max-width: 720px) {
+    .skills-container { flex-direction: column; }
+}
+/* Header and brand styles */
+header {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 1rem;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    position: relative;
+    z-index: 3;
+}
+
+/* Site title / brand */
+header h1 {
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.01em;
+}
+
+/* Make the nav sit to the right of the brand on wide screens */
+header nav {
+    margin: 0;
+}
+
+header .site-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Stronger affordance for the active page */
+nav a[aria-current="page"],
+.nav a[aria-current="page"],
+.navbar a[aria-current="page"] {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(255,255,255,0.09);
+    box-shadow: 0 14px 36px rgba(2,6,23,0.55);
+}
+
+/* Better focus styling for keyboard users */
+nav a:focus-visible,
+.nav a:focus-visible,
+.navbar a:focus-visible,
+.nav-link:focus-visible {
+    outline: 3px solid rgba(0,105,255,0.22);
+    outline-offset: 3px;
+}
+
+/* Responsive header layout */
+@media (max-width: 720px) {
+    header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.5rem;
+        padding: 0.75rem 1rem;
+    }
+    nav ul,
+    .nav ul,
+    .navbar ul {
+        justify-content: center;
+    }
+}
+
+/* Responsive media rules for images/videos */
+img, picture, video, iframe {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Nav toggle (hamburger) */
+.nav-toggle {
+    display: none;
+    background: none;
+    border: 0;
+    padding: 0.35rem;
+    margin-left: 0.5rem;
+    cursor: pointer;
+    color: inherit;
+}
+.nav-toggle .hamburger {
+    display: inline-block;
+    width: 22px;
+    height: 2px;
+    background: #fff;
+    position: relative;
+    transition: background 180ms ease;
+}
+.nav-toggle .hamburger::before,
+.nav-toggle .hamburger::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 22px;
+    height: 2px;
+    background: #fff;
+    transition: transform 180ms ease;
+}
+.nav-toggle .hamburger::before { top: -7px; }
+.nav-toggle .hamburger::after { top: 7px; }
+
+/* Breakpoint at 768px: mobile layout + hamburger */
+@media (max-width: 768px) {
+    .nav-toggle { display: inline-flex; align-items: center; }
+    header { padding: 0.75rem 1rem; }
+    /* hide nav by default on small screens */
+    header nav { display: none; width: 100%; }
+    /* when open, show the nav as a full-width block */
+    header.nav-open nav { display: block; }
+    header.nav-open .nav-toggle .hamburger { background: transparent; }
+    header.nav-open .nav-toggle .hamburger::before { transform: translateY(7px) rotate(45deg); }
+    header.nav-open .nav-toggle .hamburger::after  { transform: translateY(-7px) rotate(-45deg); }
+
+    nav ul,
+    .nav ul,
+    .navbar ul {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.5rem;
+        padding: 0.5rem 0;
+    }
+
+    nav a,
+    .nav a,
+    .navbar a,
+    .nav-link {
+        width: 100%;
+        justify-content: flex-start;
+        padding: 0.6rem 0.9rem;
+        min-width: 0;
     }
 }
