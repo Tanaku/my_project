@@ -20,6 +20,10 @@ nav,
 nav ul,
 .nav ul,
 .navbar ul {
+    /* Prefixed fallbacks for older browsers */
+    display: -webkit-box; /* old iOS/Android browsers */
+    display: -ms-flexbox; /* IE10 */
+    display: -webkit-flex; /* modern Safari */
     display: flex;
     justify-content: space-evenly; /* even space between items */
     align-items: center;
@@ -27,6 +31,7 @@ nav ul,
     padding: 0;
     margin: 0;
     list-style: none;
+    -ms-flex-wrap: wrap;
     flex-wrap: wrap; /* wrap on narrow screens */
     width: 100%;
 }
@@ -43,6 +48,8 @@ nav a,
 .nav a,
 .navbar a,
 .nav-link {
+    display: -webkit-inline-flex;
+    display: -ms-inline-flexbox;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -55,6 +62,8 @@ nav a,
     box-shadow: 0 8px 22px rgba(2, 6, 23, 0.45);
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
+    -webkit-transition: -webkit-transform 120ms ease, background 120ms ease, box-shadow 120ms ease;
+    -moz-transition: -moz-transform 120ms ease, background 120ms ease, box-shadow 120ms ease;
     transition: transform 120ms ease, background 120ms ease, box-shadow 120ms ease;
     min-width: 80px;
     text-align: center;
@@ -69,6 +78,8 @@ nav a:focus,
 .nav a:focus,
 .navbar a:focus,
 .nav-link:focus {
+    -webkit-transform: translateY(-3px);
+    -ms-transform: translateY(-3px);
     transform: translateY(-3px);
     background: rgba(255, 255, 255, 0.06);
     box-shadow: 0 12px 30px rgba(2,6,23,0.5);
@@ -273,6 +284,9 @@ section[name="about-me"] p {
 }
 
 .project {
+    -webkit-box-flex: 1;
+    -ms-flex: 1 1 calc(33.333% - 1rem);
+    -webkit-flex: 1 1 calc(33.333% - 1rem);
     flex: 1 1 calc(33.333% - 1rem);
     min-width: 240px;
     background: rgba(255,255,255,0.03);
@@ -283,10 +297,12 @@ section[name="about-me"] p {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
+    -webkit-transition: -webkit-transform 160ms ease, box-shadow 160ms ease;
+    -moz-transition: -moz-transform 160ms ease, box-shadow 160ms ease;
     transition: transform 160ms ease, box-shadow 160ms ease;
 }
 
-.project:hover { transform: translateY(-6px); box-shadow: 0 18px 46px rgba(2,6,23,0.5); }
+.project:hover { -webkit-transform: translateY(-6px); -ms-transform: translateY(-6px); transform: translateY(-6px); box-shadow: 0 18px 46px rgba(2,6,23,0.5); }
 
 .project figure { margin: 0; }
 .project img { width: 100%; height: auto; border-radius: 8px; display: block; }
@@ -300,10 +316,52 @@ section[name="about-me"] p {
     .project { flex: 1 1 100%; }
 }
 
+/* Projects container: keep projects centered and padded like other sections */
+#projects {
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding: 0 1rem 1.25rem;
+    box-sizing: border-box;
+}
+
+/* Ensure grid respects padding and cards size to content */
+.projects-grid {
+    padding: 0.5rem 0 0;
+    box-sizing: border-box;
+}
+
+.project {
+    box-sizing: border-box;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+/* Prevent headings from appearing too close to the edge */
+.project h4,
+.project figure,
+.project p {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+/* Remove unwanted bottom gap on small screens and tighten spacing */
+@media (max-width: 768px) {
+    #projects { padding-bottom: 0.75rem; }
+    .projects-grid { gap: 0.75rem; }
+    .project { padding: 0.9rem; }
+    /* make sure the last card doesn't add extra whitespace */
+    .projects-grid > .project:last-child { margin-bottom: 0; }
+}
+
 /* Skills list with pseudo-class icons */
 #skills { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
 .skills-container { display: flex; gap: 1rem; flex-wrap: wrap; }
 .skill-category {
+    -webkit-box-flex: 1;
+    -ms-flex: 1 1 300px;
+    -webkit-flex: 1 1 300px;
     flex: 1 1 300px;
     min-width: 220px;
     background: rgba(255,255,255,0.03);
@@ -324,13 +382,15 @@ section[name="about-me"] p {
     position: absolute;
     left: 0;
     top: 50%;
+    -webkit-transform: translateY(-50%);
+    -ms-transform: translateY(-50%);
     transform: translateY(-50%);
     box-shadow: 0 4px 10px rgba(2,6,23,0.35);
 }
-.skill-category li:nth-child(4n+1)::before { background: linear-gradient(135deg,#0069ff,#00b4ff); }
-.skill-category li:nth-child(4n+2)::before { background: linear-gradient(135deg,#6a5cff,#b16aff); }
-.skill-category li:nth-child(4n+3)::before { background: linear-gradient(135deg,#00c2a8,#00ffb3); }
-.skill-category li:nth-child(4n+4)::before { background: linear-gradient(135deg,#ff9b52,#ff6b6b); }
+.skill-category li:nth-child(4n+1)::before { background: -webkit-linear-gradient(135deg,#0069ff,#00b4ff); background: linear-gradient(135deg,#0069ff,#00b4ff); }
+.skill-category li:nth-child(4n+2)::before { background: -webkit-linear-gradient(135deg,#6a5cff,#b16aff); background: linear-gradient(135deg,#6a5cff,#b16aff); }
+.skill-category li:nth-child(4n+3)::before { background: -webkit-linear-gradient(135deg,#00c2a8,#00ffb3); background: linear-gradient(135deg,#00c2a8,#00ffb3); }
+.skill-category li:nth-child(4n+4)::before { background: -webkit-linear-gradient(135deg,#ff9b52,#ff6b6b); background: linear-gradient(135deg,#ff9b52,#ff6b6b); }
 
 @media (max-width: 720px) {
     .skills-container { flex-direction: column; }
@@ -429,6 +489,8 @@ img, picture, video, iframe {
     height: 2px;
     background: #fff;
     position: relative;
+    -webkit-transition: background 180ms ease;
+    -moz-transition: background 180ms ease;
     transition: background 180ms ease;
 }
 .nav-toggle .hamburger::before,
@@ -439,6 +501,8 @@ img, picture, video, iframe {
     width: 22px;
     height: 2px;
     background: #fff;
+    -webkit-transition: -webkit-transform 180ms ease;
+    -moz-transition: -moz-transform 180ms ease;
     transition: transform 180ms ease;
 }
 .nav-toggle .hamburger::before { top: -7px; }
