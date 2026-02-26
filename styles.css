@@ -157,12 +157,10 @@ main { flex: 1 0 auto; }
     }
 }
 
-/* Transparent rounded "card" for contact form */
+/* Transparent rounded "card" for contact form (form only) */
 .contact-form,
-#contact,
-form.contact,
-form#contact,
-.contact-me {
+.contact-me,
+form.contact {
     background: rgba(255, 255, 255, 0.04); /* subtle translucent card */
     border: 1px solid rgba(255, 255, 255, 0.06);
     border-radius: 14px;
@@ -269,6 +267,15 @@ section[name="about-me"] {
     max-width: 900px;
     margin: 2.25rem auto;
     padding: 1.25rem;
+    color: rgba(255,255,255,0.95);
+}
+
+/* Home hero spacing so text doesn't touch the left edge */
+.hero {
+    max-width: 900px;
+    margin: 2.25rem auto;
+    padding: 1.25rem;
+    box-sizing: border-box;
     color: rgba(255,255,255,0.95);
 }
 
