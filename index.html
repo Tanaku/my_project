@@ -3,71 +3,72 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="styles.css">
-    
+    <title>My Portfolio</title>
+    <link rel="stylesheet" href="styles.css"> 
 </head>
-<body>
 
+<body>
     <header>
-        <h1>Leiquan Johnson's Portfolio</h1>
+        <a class="site-brand" href="index.html">
+            <h1 class="site-title">Leiquan Johnson's Portfolio</h1>
+        </a>
         <button class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">
             <span class="hamburger" aria-hidden="true"></span>
         </button>
         <nav role="navigation" aria-label="Main navigation">
             <ul role="list">
-                <li role="listitem"><a href="#" aria-current="page">Home</a></li>
-                <li role="listitem"><a href="#">About</a></li>
-                <li role="listitem"><a href="#">Contact</a></li>
-                <li role="listitem"><a href="#">Projects</a></li>
-                <li role="listitem"><a href="#">Skills</a></li>
+                <li role="listitem"><a href="home.html" aria-current="page">Home</a></li>
+                <li role="listitem"><a href="about.html">About</a></li>
+                <li role="listitem"><a href="projects.html">Projects</a></li>
+                <li role="listitem"><a href="skills.html">Skills</a></li>
+                <li role="listitem"><a href="contact.html">Contact</a></li>
             </ul>
         </nav>
     </header>
     
     <main>
-    <section name="about-me">
-        <h2>About Me</h2>
-        <p>This section contains information about me.</p>
-    </section>
+        <section name="about-me">
+            <h2>About Me</h2>
+            <p>This section contains information about me.</p>
+        </section>
 
-    <section id="projects" aria-label="Projects">
-        <h3>Projects</h3>
-        <div class="projects-grid">
-            <article class="project">
-                <figure>
-                    <img src="images/project1.png" alt="Screenshot of Project One">
-                    <figcaption>Project One — Task tracker</figcaption>
-                </figure>
+        <section id="projects" aria-label="Projects">
+            <h3>Projects</h3>
+            <div class="projects-grid">
+                <article class="project">
+                    <figure>
+                        <img src="images/project1.png" alt="Screenshot of Project One">
+                        <figcaption>Project One — Task tracker</figcaption>
+                    </figure>
 
-                <h4>Project One</h4>
-                <p>A task-tracking app built with HTML, CSS, and vanilla JavaScript.</p>
-                <p><a href="#" rel="noopener">View project</a></p>
-            </article>
+                    <h4>Project One</h4>
+                    <p>A task-tracking app built with HTML, CSS, and vanilla JavaScript.</p>
+                    <p><a href="#" rel="noopener">View project</a></p>
+                </article>
 
-            <article class="project">
-                <figure>
-                    <img src="images/project2.png" alt="Screenshot of Project Two">
-                    <figcaption>Project Two — Portfolio site</figcaption>
-                </figure>
+                <article class="project">
+                    <figure>
+                        <img src="images/project2.png" alt="Screenshot of Project Two">
+                        <figcaption>Project Two — Portfolio site</figcaption>
+                    </figure>
 
-                <h4>Project Two</h4>
-                <p>A responsive portfolio site created with a CSS framework and accessible markup.</p>
-                <p><a href="#" rel="noopener">View project</a></p>
-            </article>
+                    <h4>Project Two</h4>
+                    <p>A responsive portfolio site created with a CSS framework and accessible markup.</p>
+                    <p><a href="#" rel="noopener">View project</a></p>
+                </article>
 
-            <article class="project">
-                <figure>
-                    <img src="images/project3.png" alt="Screenshot of Project Three">
-                    <figcaption>Project Three — API service</figcaption>
-                </figure>
-                
-                <h4>Project Three</h4>
-                <p>A lightweight API service implemented with Node.js and Express.</p>
-                <p><a href="#" rel="noopener">View project</a></p>
-            </article>
-        </div>
-    </section>
+                <article class="project">
+                    <figure>
+                        <img src="images/project3.png" alt="Screenshot of Project Three">
+                        <figcaption>Project Three — API service</figcaption>
+                    </figure>
+                    
+                    <h4>Project Three</h4>
+                    <p>A lightweight API service implemented with Node.js and Express.</p>
+                    <p><a href="#" rel="noopener">View project</a></p>
+                </article>
+            </div>
+        </section>
 
         <section id="skills" aria-label="Skills">
             <h2>Skills</h2>
@@ -142,5 +143,6 @@
             });
         })();
     </script>
+    <script src="script.js"></script>
 </body>
 </html>

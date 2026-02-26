@@ -123,6 +123,9 @@ body {
     background-repeat: no-repeat;
     background-attachment: fixed; /* parallax-like effect on larger screens */
     color: #ffffff; /* default text color to sit above the background */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
 /* Dark overlay so text and UI remain readable over the image */
@@ -140,6 +143,9 @@ body > * {
     position: relative;
     z-index: 1;
 }
+
+/* Make the main content expand so footer stays at the bottom */
+main { flex: 1 0 auto; }
 
 /* Disable fixed attachment on small screens for better performance */
 @media (max-width: 520px) {
@@ -243,6 +249,21 @@ form#contact,
     outline: 3px solid rgba(0,105,255,0.2);
 }
 
+/* Validation states and error messages */
+.contact-form .input-invalid {
+    border-color: #ff6b6b;
+    box-shadow: 0 6px 18px rgba(255,107,107,0.06) inset;
+}
+.contact-form .input-valid {
+    border-color: #3ee082;
+}
+.contact-form .error-message {
+    color: #ffb3b3;
+    font-size: 0.9rem;
+    margin-top: 0.25rem;
+}
+.contact-form .error-message[aria-hidden="true"] { display: none; }
+
 /* About Me section */
 section[name="about-me"] {
     max-width: 900px;
@@ -308,6 +329,43 @@ section[name="about-me"] p {
 .project img { width: 100%; height: auto; border-radius: 8px; display: block; }
 .project h4 { margin: 0; font-size: 1.05rem; }
 .project p { margin: 0; color: rgba(255,255,255,0.9); }
+
+/* Subtle interactive light effect on project images */
+.project figure { position: relative; overflow: hidden; --x: 50%; --y: 50%; }
+.project figure::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--x) var(--y), rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.06) 8%, transparent 30%);
+    mix-blend-mode: screen;
+    opacity: 0;
+    transition: opacity 180ms ease, transform 300ms ease;
+}
+.project figure.light-active::after { opacity: 1; }
+.project img { transition: transform 180ms ease, filter 180ms ease; }
+.project figure.light-active img { transform: scale(1.03); filter: brightness(1.04) saturate(1.02); }
+
+/* Modal / image viewer styles */
+#image-modal {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(2,6,23,0.75);
+    z-index: 9999;
+    padding: 2rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease;
+}
+#image-modal.open { opacity: 1; pointer-events: auto; }
+#image-modal .modal-content { position: relative; max-width: 92vw; max-height: 86vh; display:flex; flex-direction:column; align-items:center; gap:0.5rem; }
+#image-modal img.modal-image { max-width: 100%; max-height: 75vh; border-radius: 8px; display:block; box-shadow: 0 18px 46px rgba(2,6,23,0.7); }
+#image-modal .modal-caption { color: #fff; text-align: center; margin: 0.25rem 0 0; }
+#image-modal .modal-close { position: absolute; top: -0.5rem; right: -0.5rem; background: rgba(255,255,255,0.06); border: none; color: #fff; font-size: 1.5rem; padding: 0.25rem 0.6rem; border-radius: 8px; cursor: pointer; }
+#image-modal .modal-close:focus { outline: 3px solid rgba(0,105,255,0.22); }
 
 @media (max-width: 1000px) {
     .project { flex: 1 1 calc(50% - 1rem); }
@@ -432,6 +490,23 @@ header .site-brand {
     text-decoration: none;
     color: inherit;
 }
+
+/* Brand button appearance and lightbox animation */
+.site-brand { position: relative; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.15rem 0.45rem; border-radius: 8px; }
+.site-brand .site-title { margin: 0; font-size: 1.125rem; line-height: 1; font-weight: 700; color: inherit; position: relative; z-index: 1; }
+.site-brand::after {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--x,50%) var(--y,50%), rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.06) 8%, transparent 40%);
+    mix-blend-mode: screen;
+    opacity: 0;
+    transition: opacity 180ms ease, transform 250ms ease;
+    border-radius: 8px;
+}
+.site-brand.light-active::after { opacity: 1; }
+.site-brand.light-active .site-title { transform: translateY(-2px); text-shadow: 0 6px 18px rgba(0,0,0,0.35); }
 
 /* Stronger affordance for the active page */
 nav a[aria-current="page"],

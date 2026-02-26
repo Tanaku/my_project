@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills — My Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <a class="site-brand" href="index.html">
+            <h1 class="site-title">Leiquan Johnson's Portfolio</h1>
+        </a>
+        <button class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="hamburger" aria-hidden="true"></span>
+        </button>
+        <nav role="navigation" aria-label="Main navigation">
+            <ul role="list">
+                <li role="listitem"><a href="home.html">Home</a></li>
+                <li role="listitem"><a href="about.html">About</a></li>
+                <li role="listitem"><a href="projects.html">Projects</a></li>
+                <li role="listitem"><a href="skills.html" aria-current="page">Skills</a></li>
+                <li role="listitem"><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="skills" aria-label="Skills">
+            <h2>Skills</h2>
+            <div class="skills-container">
+                <div class="skill-category">
+                    <h3>Frontend</h3>
+                    <ul>
+                        <li>HTML</li>
+                        <li>CSS</li>
+                        <li>JavaScript</li>
+                        <li>React</li>
+                        <li>Responsive Design</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3>Backend</h3>
+                    <ul>
+                        <li>Node.js</li>
+                        <li>Express</li>
+                        <li>Python</li>
+                        <li>SQL</li>
+                        <li>REST APIs</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3>Tools & Other</h3>
+                    <ul>
+                        <li>Git</li>
+                        <li>VS Code</li>
+                        <li>Accessibility (a11y)</li>
+                        <li>Web Performance</li>
+                        <li>Testing</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Your Company</p>
+    </footer>
+
+    <script>
+        (function () {
+            var btn = document.querySelector('.nav-toggle');
+            var header = document.querySelector('header');
+            if (!btn || !header) return;
+            btn.addEventListener('click', function () {
+                var open = header.classList.toggle('nav-open');
+                btn.setAttribute('aria-expanded', String(open));
+            });
+        })();
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
